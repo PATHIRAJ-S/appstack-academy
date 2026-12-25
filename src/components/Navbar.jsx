@@ -92,8 +92,9 @@ const Navbar = () => {
         {/* Action Button */}
         <div className="hidden lg:flex items-center gap-3">
           <button
+            type="button"
             onClick={() => openEnquiry()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 hover:shadow-lg transition-all duration-200"
+            className="inline-flex items-center cursor-pointer gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 hover:shadow-lg transition-all duration-200"
           >
             <span>Enquire Now</span>
             <ArrowRight className="w-4 h-4" />

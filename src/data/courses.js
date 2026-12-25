@@ -256,5 +256,215 @@ export const courses = [
     faqs: [
       { question: "Do we manage live budgets in class?", answer: "Yes, students work with real campaign budgets and live analytics to gain practical experience." }
     ]
+  },
+  {
+    id: "embedded-systems-firmware",
+    title: "Embedded Systems & Firmware Development",
+    badge: "High Growth",
+    shortDescription: "Master embedded programming, microcontrollers, Embedded C, sensor interfacing, hardware debugging, and real-time embedded applications. Build practical skills for embedded hardware and firmware development.",
+    fullDescription: "Build a strong foundation in embedded systems engineering and bare-metal firmware development. You will program microcontrollers using Embedded C, work hands-on with Arduino, ESP32, and ARM Cortex-M (STM32) architectures, interface industrial sensors and actuators via I2C/SPI/UART, and master hardware debugging tools.",
+    category: "Electronics",
+    department: "Electronics • Embedded",
+    duration: "4 Months",
+    level: "Beginner to Professional",
+    format: "Live Hardware Labs + Firmware Sprints",
+    iconName: "Cpu",
+    technologies: ["Embedded C", "Arduino IDE", "STM32CubeIDE", "ESP32", "Keil uVision", "Microcontrollers", "Sensors & Actuators", "Debugging Tools"],
+    rating: 4.9,
+    studentsCount: "180+",
+    projectsShort: "15+ Projects",
+    projectsCount: "15+ Embedded Firmware Projects",
+    prerequisites: "Basic electronics or C programming interest. Fundamentals covered from scratch.",
+    modules: [
+      {
+        title: "Module 1: Embedded C & Microcontroller Foundations",
+        duration: "4 Weeks",
+        topics: ["Embedded C Bitwise Operations, Pointers & Memory Registers", "Microcontroller Architecture, Timers, Interrupts & GPIO", "Digital & Analog Signal Interfacing (ADC/PWM)", "Rapid Prototyping with Arduino IDE & Serial Monitoring"]
+      },
+      {
+        title: "Module 2: Communication Protocols & Sensor Interfacing",
+        duration: "4 Weeks",
+        topics: ["UART, I2C, and SPI Bus Protocol Firmware", "Interfacing Temperature, Ultrasonic, IMU & Industrial Sensors", "Motor Drivers, Relays & Actuator Control Loops", "LCD/OLED Display Driver Programming"]
+      },
+      {
+        title: "Module 3: ARM Cortex-M (STM32) & Keil uVision",
+        duration: "4 Weeks",
+        topics: ["STM32CubeIDE HAL & Register-Level Programming", "Keil uVision Project Setup & Simulation", "DMA, Watchdog Timers & Low-Power Sleep Modes", "Hardware Debugging with ST-Link, Breakpoints & Logic Analyzers"]
+      },
+      {
+        title: "Module 4: ESP32 IoT Systems & Real-Time Firmware",
+        duration: "4 Weeks",
+        topics: ["FreeRTOS Tasks, Queues & Semaphores", "Wi-Fi, BLE & MQTT Telemetry on ESP32", "OTA Firmware Updates & Fault Diagnostics", "End-to-End Hardware Capstone Integration"]
+      }
+    ],
+    projectsBuilt: [
+      { name: "Smart Industrial Telemetry Node (ESP32)", description: "Real-time multi-sensor environmental monitoring unit publishing encrypted telemetry over MQTT.", tech: ["ESP32", "Embedded C", "I2C/SPI", "MQTT"] },
+      { name: "STM32 Precision Motor & PID Controller", description: "Closed-loop DC motor speed and position controller using hardware timers, encoders, and ST-Link debugging.", tech: ["STM32CubeIDE", "Keil uVision", "PWM", "Debugging Tools"] }
+    ],
+    skillsAcquired: ["Bare-Metal Embedded C Programming", "ARM Cortex-M & ESP32 Firmware", "Communication Protocols (UART, SPI, I2C)", "Sensor Calibration & Actuator Control", "Real-Time OS (FreeRTOS) Concepts", "Hardware-Level Debugging & Diagnostics"],
+    whoCanJoin: ["ECE, EEE, EIE & Mechatronics Students", "Engineering Graduates targeting core electronics roles", "Hardware hobbyists transitioning to firmware careers", "Software developers entering IoT & embedded engineering"],
+    careerOpportunities: ["Embedded Systems Engineer", "Firmware Developer", "IoT Hardware-Software Engineer", "ARM Microcontroller Programmer", "Validation & Firmware Test Engineer"],
+    certificateInfo: "Includes AppStack Certified Embedded Systems & Firmware Developer Credential with online QR verification.",
+    faqs: [
+      { question: "Do I need prior hardware experience before joining?", answer: "No! We start from basic Embedded C and microcontroller architecture before progressing to STM32, ESP32, and real-time firmware projects." },
+      { question: "What microcontrollers and IDEs will I work with?", answer: "You will build projects across Arduino IDE, STM32CubeIDE, ESP32 toolchains, and Keil uVision with industry debugging practices." },
+      { question: "How many practical projects are included?", answer: "You will complete 15+ guided and capstone embedded hardware & firmware builds covering sensors, communication buses, and IoT systems." }
+    ]
+  },
+  {
+    id: "pcb-design-hardware",
+    title: "PCB Design & Hardware Development",
+    badge: "High Growth",
+    shortDescription: "Learn schematic design, circuit development, component selection, PCB layout, routing, Gerber generation, PCB manufacturing, assembly, and hardware testing.",
+    fullDescription: "Master end-to-end electronics product engineering from concept schematic to tested physical hardware. Learn analog and digital circuit design, footprint creation, multi-layer PCB layout and signal routing in EasyEDA, KiCad, and Altium Designer, DFM checks, Gerber export, SMD/THT assembly, and board bring-up using multimeters and oscilloscopes.",
+    category: "Electronics",
+    department: "Electronics • Hardware",
+    duration: "4 Months",
+    level: "Beginner to Professional",
+    format: "CAD Design Labs + Hardware Testing",
+    iconName: "CircuitBoard",
+    technologies: ["EasyEDA", "KiCad", "Altium Designer", "PCB Design", "Circuit Design", "SMD & THT Components", "Gerber Files", "Multimeter & Oscilloscope"],
+    rating: 4.9,
+    studentsCount: "150+",
+    projectsShort: "12+ Projects",
+    projectsCount: "12+ Hardware & PCB Projects",
+    prerequisites: "Basic interest in electronics circuits; no prior PCB CAD experience needed.",
+    modules: [
+      {
+        title: "Module 1: Circuit Design & Component Engineering",
+        duration: "4 Weeks",
+        topics: ["Power Supply, Voltage Regulators & Protection Circuits", "Reading Component Datasheets & Footprint Selection", "SMD vs THT Packages, BOM Costing & Sourcing", "Schematic Capture Fundamentals in EasyEDA"]
+      },
+      {
+        title: "Module 2: Multi-Layer PCB Layout in KiCad",
+        duration: "4 Weeks",
+        topics: ["Schematic-to-PCB Workflow & Netlist Sync", "2-Layer & 4-Layer Stackups, Ground Planes & Thermal Vias", "Trace Width Calculation, Differential Pairs & High-Speed Rules", "Design Rule Checks (DRC) & Silkscreen Documentation"]
+      },
+      {
+        title: "Module 3: Professional Engineering with Altium Designer",
+        duration: "4 Weeks",
+        topics: ["Altium Custom Symbol & 3D Footprint Libraries", "Controlled Impedance Routing & EMI/EMC Best Practices", "Panelization, Pick-and-Place & Gerber / Drill File Generation", "Design for Manufacturing (DFM) & Fabrication Ordering"]
+      },
+      {
+        title: "Module 4: Soldering, Assembly & Hardware Testing",
+        duration: "4 Weeks",
+        topics: ["SMD Hot-Air Rework & THT Precision Soldering", "Board Bring-Up & Short-Circuit Safety Inspection", "Power Rail Verification with Digital Multimeters", "Signal Integrity & Waveform Debugging with Oscilloscope"]
+      }
+    ],
+    projectsBuilt: [
+      { name: "Custom ESP32 / STM32 Industrial Carrier Board", description: "4-layer production-ready PCB featuring buck converters, ESD protection, USB-C, and sensor headers designed in KiCad & Altium.", tech: ["KiCad", "Altium Designer", "SMD & THT", "Gerber Files"] },
+      { name: "Regulated Dual-Output Power Supply & Signal Board", description: "Complete schematic, EasyEDA layout, fabrication files, hand-assembled prototype, and oscilloscope ripple validation.", tech: ["EasyEDA", "Circuit Design", "Multimeter & Oscilloscope"] }
+    ],
+    skillsAcquired: ["End-to-End Schematic & Circuit Design", "Multi-Layer Layout in EasyEDA, KiCad & Altium", "Component Selection, BOM & Footprint Creation", "Gerber Generation & PCB Manufacturing Workflow", "SMD/THT Soldering & Hardware Bring-Up", "Multimeter & Oscilloscope Troubleshooting"],
+    whoCanJoin: ["ECE, EEE & Electronics Engineering Students", "Core Hardware Job Aspirants", "Makers & Startup Engineers building custom PCBs", "Technicians upgrading to professional PCB CAD tools"],
+    careerOpportunities: ["PCB Layout Engineer", "Hardware Design Engineer", "Electronics R&D Engineer", "Board Bring-Up & Testing Specialist", "CAD Librarian & DFM Engineer"],
+    certificateInfo: "Includes AppStack Certified PCB Design & Hardware Development Credential with online QR verification.",
+    faqs: [
+      { question: "Which PCB design tools are covered in this course?", answer: "You will gain hands-on mastery across EasyEDA for rapid prototyping, KiCad for open-source production boards, and Altium Designer for enterprise hardware workflows." },
+      { question: "Will I learn physical hardware testing as well as CAD?", answer: "Yes! Alongside schematic and Gerber generation, you will train on SMD/THT assembly, board bring-up, multimeter diagnostics, and oscilloscope waveform testing." },
+      { question: "Are manufacturing files like Gerbers and BOMs included?", answer: "Every project covers full production output including Gerber files, NC drill files, BOMs, and pick-and-place outputs ready for fab houses." }
+    ]
+  },
+  {
+    id: "c-cpp-programming",
+    title: "C & C++ Programming & Data Structures",
+    badge: "Core Foundation",
+    shortDescription: "Build rock-solid programming logic with C and C++. Master pointers, memory management, Object-Oriented Programming, STL, and core Data Structures.",
+    fullDescription: "Designed to give students and engineering graduates a deep mastery of low-level logic and object-oriented software design. You will progress from C syntax, arrays, and pointer arithmetic to C++ classes, templates, the Standard Template Library (STL), and problem-solving with Data Structures & Algorithms.",
+    category: "Programming",
+    duration: "3 Months",
+    level: "Beginner to Intermediate",
+    format: "Live Hands-on Coding",
+    iconName: "Terminal",
+    technologies: ["C Language", "C++ (OOP)", "Pointers & Memory", "STL", "Data Structures", "Algorithms", "GCC / VS Code", "Debugging"],
+    rating: 4.9,
+    studentsCount: "310+",
+    projectsCount: "8+ Systems & DSA Projects",
+    prerequisites: "No prior programming experience required.",
+    modules: [
+      {
+        title: "Module 1: C Programming Fundamentals",
+        duration: "3 Weeks",
+        topics: ["Variables, Operators, Loops & Decision Control", "Functions, Recursion & Storage Classes", "Arrays, Strings & Multi-Dimensional Matrices", "Debugging & Flowchart Logic Building"]
+      },
+      {
+        title: "Module 2: Pointers, Structures & Memory in C",
+        duration: "3 Weeks",
+        topics: ["Pointers, Call-by-Reference & Pointer Arithmetic", "Dynamic Memory Allocation (malloc, calloc, free)", "Structures, Unions & Enumerations", "Binary & Text File Handling Systems"]
+      },
+      {
+        title: "Module 3: Object-Oriented C++ & STL",
+        duration: "3 Weeks",
+        topics: ["Classes, Objects, Constructors & Destructors", "Inheritance, Polymorphism & Operator Overloading", "Templates, Exception Handling & Namespaces", "C++ Standard Template Library (Vectors, Maps, Sets)"]
+      },
+      {
+        title: "Module 4: Core Data Structures & Interview Prep",
+        duration: "3 Weeks",
+        topics: ["Linked Lists, Stacks & Queues Implementation", "Searching, Sorting & Time/Space Complexity", "Trees, Recursion Patterns & Problem Solving", "Mini Console Applications & Code Reviews"]
+      }
+    ],
+    projectsBuilt: [
+      { name: "Student & Library Management System (C)", description: "File-backed record management CLI built with structures, pointers, and binary search.", tech: ["C", "File Handling", "Pointers"] },
+      { name: "Banking & Inventory Engine (C++)", description: "Object-oriented multi-account ledger leveraging C++ classes, inheritance, and STL containers.", tech: ["C++", "OOP", "STL"] }
+    ],
+    skillsAcquired: ["Procedural & Object-Oriented Programming", "Pointer & Memory Management Mastery", "C++ STL Proficiency", "Algorithmic Thinking & Complexity Analysis"],
+    whoCanJoin: ["College Students preparing for campus placements", "Absolute Beginners starting their coding journey", "Hardware & Embedded Systems aspirants needing C"],
+    careerOpportunities: ["Software Developer", "C/C++ Programmer", "Embedded C Trainee", "Junior Systems Engineer"],
+    certificateInfo: "Includes AppStack Certified C & C++ Programming Credential with online QR verification.",
+    faqs: [
+      { question: "Is C & C++ taught from zero for non-CS students?", answer: "Yes, we begin from basic flowcharting and C syntax so anyone can build strong logic step by step." },
+      { question: "Will this help for technical interviews and embedded courses?", answer: "Absolutely. C/C++ forms the core foundation for campus DSA rounds as well as Embedded Systems firmware." }
+    ]
+  },
+  {
+    id: "javascript-programming",
+    title: "JavaScript Programming & Modern ES6+",
+    badge: "High Demand",
+    shortDescription: "Master JavaScript from fundamentals to modern ES6+, DOM manipulation, asynchronous programming, Fetch APIs, and interactive web projects.",
+    fullDescription: "JavaScript powers the modern web. This dedicated programming track takes you from variables, functions, and closures to deep mastery of DOM manipulation, event-driven UIs, Promises, Async/Await, REST API integration, Object-Oriented JavaScript, and modular ES6+ architecture.",
+    category: "Programming",
+    duration: "3 Months",
+    level: "Beginner to Intermediate",
+    format: "Live Interactive Coding Labs",
+    iconName: "Code",
+    technologies: ["JavaScript ES6+", "DOM Manipulation", "Async / Await", "Fetch & REST APIs", "OOP & Closures", "LocalStorage", "Git & GitHub", "VS Code"],
+    rating: 4.8,
+    studentsCount: "340+",
+    projectsCount: "6+ Interactive Web Apps",
+    prerequisites: "Basic HTML & CSS familiarity helpful, core concepts reviewed in Week 1.",
+    modules: [
+      {
+        title: "Module 1: JavaScript Core & Logic Foundations",
+        duration: "3 Weeks",
+        topics: ["Variables (let/const), Data Types & Scope", "Functions, Arrow Functions & Higher-Order Methods", "Arrays, Objects, Destructuring & Spread/Rest", "Browser DevTools & Clean Debugging"]
+      },
+      {
+        title: "Module 2: DOM Manipulation & Interactive UIs",
+        duration: "3 Weeks",
+        topics: ["DOM Traversal, Dynamic Element Creation & Styling", "Event Listeners, Delegation & Form Validation", "LocalStorage & SessionStorage Persistence", "Building Interactive Components from Scratch"]
+      },
+      {
+        title: "Module 3: Asynchronous JS & Real-World APIs",
+        duration: "3 Weeks",
+        topics: ["Event Loop, Callbacks, Promises & Async/Await", "Fetch API, JSON Parsing & Error Handling", "Debouncing, Throttling & Search Filtering", "Working with Public REST APIs"]
+      },
+      {
+        title: "Module 4: Advanced JS & Portfolio Projects",
+        duration: "3 Weeks",
+        topics: ["Closures, Prototypes & ES6 Classes", "ES Modules & Clean Code Structure", "Deploying Live JavaScript Apps to Vercel/Netlify", "Preparing for React & Full Stack Tracks"]
+      }
+    ],
+    projectsBuilt: [
+      { name: "Interactive Expense & Budget Tracker", description: "Dynamic financial tracker with category filtering, charts, and LocalStorage persistence.", tech: ["JavaScript ES6+", "DOM", "LocalStorage"] },
+      { name: "Live Weather & Media Explorer App", description: "Asynchronous web application consuming external REST APIs with debounced search and error states.", tech: ["Async/Await", "Fetch API", "ES Modules"] }
+    ],
+    skillsAcquired: ["Modern ES6+ JavaScript Mastery", "DOM & Event-Driven Programming", "Asynchronous API Consumption", "Modular Frontend Logic"],
+    whoCanJoin: ["Beginners wanting to master web programming", "HTML/CSS learners ready to add interactivity", "Students preparing for React or Node.js frameworks"],
+    careerOpportunities: ["JavaScript Developer", "Junior Frontend Developer", "Web Application Programmer", "UI Engineer"],
+    certificateInfo: "Includes AppStack Certified JavaScript Developer Credential with online QR verification.",
+    faqs: [
+      { question: "Should I take this before learning React or Node.js?", answer: "Yes! Mastering JavaScript closures, array methods, and async/await makes learning React and Node.js much faster." },
+      { question: "Are all projects built without external frameworks?", answer: "Yes, every project is built in pure Vanilla JavaScript ES6+ so you truly understand how the language and browser work." }
+    ]
   }
 ];

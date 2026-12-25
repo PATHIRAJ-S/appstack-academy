@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, BarChart, Star, Users, ArrowRight, Code, Layout, Terminal, Palette, TrendingUp } from 'lucide-react';
+import { Clock, BarChart, Star, Users, ArrowRight, Code, Layout, Terminal, Palette, TrendingUp, Cpu, CircuitBoard, FolderKanban } from 'lucide-react';
 import { useEnquiry } from '../context/EnquiryContext';
 
 const iconMap = {
@@ -9,11 +9,14 @@ const iconMap = {
   Layout,
   Terminal,
   Figma: Palette,
-  TrendingUp
+  TrendingUp,
+  Cpu,
+  CircuitBoard
 };
 
 const CourseCard = ({ course }) => {
   const { openEnquiry } = useEnquiry();
+  if (!course) return null;
   const IconComponent = iconMap[course.iconName] || Code;
 
   return (
@@ -41,7 +44,7 @@ const CourseCard = ({ course }) => {
       <div className="p-6 pt-4 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] mb-2 font-medium">
-            <span className="text-[#2563EB]">{course.category}</span>
+            <span className="text-[#2563EB]">{course.department || course.category}</span>
             <span>•</span>
             <div className="flex items-center gap-1 text-amber-500">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -58,19 +61,26 @@ const CourseCard = ({ course }) => {
           </p>
 
           {/* Meta Info */}
-          <div className="flex items-center justify-between gap-2 py-3 px-3.5 bg-slate-50 rounded-xl text-xs text-slate-600 mb-4 font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3 px-3.5 bg-slate-50 rounded-xl text-xs text-slate-600 mb-4 font-medium">
             <div className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#2563EB]" />
+              <Clock className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>{course.duration}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <BarChart className="w-4 h-4 text-[#7C3AED]" />
+              <BarChart className="w-4 h-4 text-[#7C3AED] shrink-0" />
               <span>{course.level}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-[#06B6D4]" />
-              <span>{course.studentsCount}</span>
-            </div>
+            {course.projectsShort ? (
+              <div className="flex items-center gap-1.5">
+                <FolderKanban className="w-4 h-4 text-[#06B6D4] shrink-0" />
+                <span>{course.projectsShort}</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#06B6D4] shrink-0" />
+                <span>{course.studentsCount}</span>
+              </div>
+            )}
           </div>
 
           {/* Tech Stack Pills */}

@@ -4,6 +4,7 @@ import { MessageSquarePlus } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import TestimonialCard from '../components/TestimonialCard';
 import Button from '../components/Button';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 import { testimonials } from '../data/testimonials';
 
@@ -26,19 +27,19 @@ const Testimonials = () => {
             Read honest feedback from students who completed coding bootcamps, capstones, and internships at AppStack Academy.
           </p>
 
-          <div className="mt-8 flex justify-center">
+          {/*  <div className="mt-8 flex justify-center">
             <Link to="/feedback">
               <Button size="lg" variant="secondary" icon={MessageSquarePlus} iconPosition="left">
                 Share Your Experience →
               </Button>
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
 
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {testimonials.map((testimonial) => (
               <TestimonialCard key={testimonial.id} testimonial={testimonial} />
             ))}
@@ -46,6 +47,7 @@ const Testimonials = () => {
         </div>
       </section>
 
+      <ContactSection />
       <FinalCTA />
     </div>
   );

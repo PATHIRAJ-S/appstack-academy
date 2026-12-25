@@ -11,6 +11,7 @@ import AchievementsSection from '../sections/AchievementsSection';
 import CertificateVerificationSection from '../sections/CertificateVerificationSection';
 import GallerySection from '../sections/GallerySection';
 import BlogPreview from '../sections/BlogPreview';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 
 const Home = () => {
@@ -25,13 +26,14 @@ const Home = () => {
       <WhyChooseUs />
       <CoursesPreview />
       <LearningJourney />
-      {/*       <StudentProjectsSection /> */}
-      {/*       <InternshipSection /> */}
+      {/* <StudentProjectsSection /> */}
+      {/* <InternshipSection /> */}
       <TestimonialsSection />
-      {/*      <AchievementsSection /> */}
-      {/*       <CertificateVerificationSection /> */}
-      {/*   <GallerySection /> */}
-      {/*   <BlogPreview /> */}
+      {/* <AchievementsSection /> */}
+      {/* <CertificateVerificationSection /> */}
+      {/* <GallerySection /> */}
+      {/* <BlogPreview /> */}
+      <ContactSection />
       <FinalCTA />
     </main>
   );

@@ -72,11 +72,6 @@ const WhyChooseUs = () => {
                     {item.description}
                   </p>
                 </div>
-
-                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#2563EB] group-hover:translate-x-1 transition-transform">
-                  <span>Learn more</span>
-                  <span>→</span>
-                </div>
               </motion.div>
             );
           })}

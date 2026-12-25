@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Target, Compass, Award, Users, ShieldCheck, Heart, Laptop, Code2 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 
 const coreValues = [
@@ -24,27 +25,6 @@ const coreValues = [
     icon: ShieldCheck,
     title: "Verifiable Credibility",
     desc: "Every certificate awarded by AppStack Academy features instant online QR verification for employer authenticity."
-  }
-];
-
-const mentors = [
-  {
-    name: "Vikramaditya Sen",
-    role: "Lead Full Stack Architect",
-    exp: "12+ Years Experience in MERN & Cloud Architecture",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop"
-  },
-  {
-    name: "Dr. Sunita Rao",
-    role: "Head of Python & AI Programs",
-    exp: "10+ Years in Backend Engineering & Data Analytics",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop"
-  },
-  {
-    name: "Karan Johar",
-    role: "Senior UI/UX & Frontend Mentor",
-    exp: "8+ Years Product Design at Tech Unicorns",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
   }
 ];
 
@@ -74,7 +54,7 @@ const About = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            
+
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 text-[#7C3AED] text-xs font-bold uppercase tracking-wider">
                 OUR FOUNDATION
@@ -129,33 +109,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Mentors Showcase */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge="EXPERT FACULTY"
-            title="Learn Directly from Industry Practitioners"
-            highlightText="Industry Practitioners"
-            subtitle="Our mentors bring years of software development experience from leading technology companies."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
-            {mentors.map((mentor, idx) => (
-              <div key={idx} className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center">
-                <img
-                  src={mentor.avatar}
-                  alt={mentor.name}
-                  className="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-white shadow-md"
-                />
-                <h3 className="text-xl font-bold text-[#0F172A]">{mentor.name}</h3>
-                <p className="text-sm font-semibold text-[#2563EB] mb-1">{mentor.role}</p>
-                <p className="text-xs text-[#64748B]">{mentor.exp}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <ContactSection />
       <FinalCTA />
     </div>
   );

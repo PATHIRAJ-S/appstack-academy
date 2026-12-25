@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Clock, BarChart, Users, Star, CheckCircle2, ChevronDown, ChevronUp, Code2, Award, Briefcase, HelpCircle, PhoneCall } from 'lucide-react';
 import Button from '../components/Button';
+import ContactSection from '../sections/ContactSection';
 import { useEnquiry } from '../context/EnquiryContext';
 import { courses } from '../data/courses';
 
@@ -54,7 +55,7 @@ const CourseDetails = () => {
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="px-3 py-1 text-xs font-semibold rounded-full bg-blue-50 text-[#2563EB] border border-blue-100">
-                  {course.category}
+                  {course.department || course.category}
                 </span>
                 {course.badge && (
                   <span className="px-3 py-1 text-xs font-semibold rounded-full bg-purple-50 text-[#7C3AED] border border-purple-100">
@@ -303,6 +304,9 @@ const CourseDetails = () => {
           </div>
         </div>
       </div>
+
+      {/* Contact & Send an Enquiry Section */}
+      <ContactSection />
 
       {/* Bottom Sticky Enquire CTA Banner */}
       <section className="bg-slate-900 text-white py-12 border-t border-slate-800">

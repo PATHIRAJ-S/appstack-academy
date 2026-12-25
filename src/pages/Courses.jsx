@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import CourseCard from '../components/CourseCard';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 import { courses } from '../data/courses';
 
-const categories = ["All", "Full Stack", "Frontend", "Programming", "Design", "Marketing"];
+const categories = ["All", "Full Stack", "Frontend", "Programming", "Design", "Marketing", "Electronics"];
 
 const Courses = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -19,6 +20,7 @@ const Courses = () => {
     const matchesCategory = activeCategory === 'All' || course.category === activeCategory;
     const matchesSearch = course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           course.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          (course.department && course.department.toLowerCase().includes(searchQuery.toLowerCase())) ||
                           course.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
@@ -98,6 +100,7 @@ const Courses = () => {
         </div>
       </section>
 
+      <ContactSection />
       <FinalCTA />
     </div>
   );

@@ -49,12 +49,14 @@ const Hero = () => {
                 </Button>
               </Link>
               <Button
+                className='cursor-pointer'
                 variant="outline"
                 size="lg"
-                onClick={() => openEnquiry('General Career Counseling')}
+                onClick={() => openEnquiry()}
               >
                 Talk to Us
               </Button>
+
             </div>
 
             {/* Feature Checklist Highlights */}

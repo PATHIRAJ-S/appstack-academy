@@ -46,10 +46,11 @@ const FinalCTA = () => {
               variant="secondary"
               icon={PhoneCall}
               iconPosition="left"
-              onClick={() => openEnquiry('Final CTA Direct Enquiry')}
+              onClick={() => openEnquiry()}
             >
               Enquire Now
             </Button>
+
           </div>
         </motion.div>
       </div>

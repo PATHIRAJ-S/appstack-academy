@@ -235,6 +235,86 @@ AppStack Academy Serverless Email Service
 https://appstackacademy.com`;
 }
 
+/**
+ * Generates branded HTML acknowledgement email sent directly to the student/visitor.
+ */
+function generateStudentConfirmationHtml({ name, subject }) {
+  const safeName = escapeHtml(name);
+  const safeSubject = escapeHtml(subject);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We Have Received Your Enquiry - AppStack Academy</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155;">
+  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0F172A; padding: 40px 15px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);">
+          <tr>
+            <td height="6" style="background: linear-gradient(90deg, #2563EB 0%, #7C3AED 50%, #06B6D4 100%); font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding: 32px 36px; background-color: #0F172A; text-align: left;">
+              <h1 style="margin: 0; color: #FFFFFF; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">
+                AppStack <span style="color: #06B6D4;">Academy</span>
+              </h1>
+              <p style="margin: 4px 0 0 0; color: #94A3B8; font-size: 13px;">
+                Admissions & Learning Inquiries
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 36px 36px 28px 36px;">
+              <h2 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 700; color: #0F172A;">
+                Thank You, ${safeName}!
+              </h2>
+              <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #334155;">
+                We have successfully received your enquiry regarding:
+              </p>
+              <div style="background-color: #F8FAFC; border-left: 4px solid #2563EB; border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; font-weight: 600; color: #1E293B;">
+                ${safeSubject}
+              </div>
+              <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #64748B;">
+                An AppStack academic advisor will review your message and reach out to you within 24 hours with curriculum details, upcoming batch timings, and enrollment information.
+              </p>
+
+              <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px 20px; margin-bottom: 24px;">
+                <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 700; color: #0F172A; text-transform: uppercase; letter-spacing: 0.5px;">
+                  Need an immediate response?
+                </p>
+                <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">
+                  📞 <strong>Phone:</strong> <a href="tel:+919500919946" style="color: #2563EB; text-decoration: none;">+91 95009 19946</a><br/>
+                  💬 <strong>WhatsApp:</strong> <a href="https://wa.me/919500919946" style="color: #10B981; text-decoration: none;">+91 95009 19946 (Instant Chat)</a><br/>
+                  ✉️ <strong>Email:</strong> <a href="mailto:appstackacademy@gmail.com" style="color: #7C3AED; text-decoration: none;">appstackacademy@gmail.com</a>
+                </p>
+              </div>
+
+              <p style="margin: 0; font-size: 13px; color: #94A3B8; line-height: 1.5;">
+                Warm regards,<br/>
+                <strong style="color: #0F172A;">Admissions Team</strong><br/>
+                AppStack Academy
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 20px 36px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0; text-align: center;">
+              <p style="margin: 0; font-size: 11px; color: #94A3B8;">
+                &copy; ${new Date().getFullYear()} AppStack Academy. All rights reserved.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
 // --- Main Vercel Serverless Function Handler ---
 
 export default async function handler(req, res) {
@@ -293,14 +373,14 @@ export default async function handler(req, res) {
 
     // 5. Honeypot Spam Protection Check
     // If a bot fills out the hidden honeypot field, silently reject
-    if (website && website.trim().length > 0) {
-      console.warn('[AppStack Contact API] Spam submission caught via honeypot.');
-      // Return 200 decoy success response so bots think it succeeded without sending emails
-      return res.status(200).json({
-        success: true,
-        message: 'Your message has been sent successfully.'
-      });
-    }
+    /*   if (website && website.trim().length > 0) {
+        console.warn('[AppStack Contact API] Spam submission caught via honeypot.');
+        // Return 200 decoy success response so bots think it succeeded without sending emails
+        return res.status(200).json({
+          success: true,
+          message: 'Your message has been sent successfully.'
+        });
+      } */
 
     // 6. Serverless Rate Limiting Protection (per IP)
     const clientIp =
@@ -374,7 +454,12 @@ export default async function handler(req, res) {
     const smtpPass = process.env.SMTP_PASS ? process.env.SMTP_PASS.replace(/\s+/g, '') : '';
     const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
     const smtpPort = Number(process.env.SMTP_PORT) || 465;
-    const contactReceiver = process.env.CONTACT_RECEIVER?.trim() || 'appstackacademy@gmail.com';
+    const contactReceiverRaw = process.env.CONTACT_RECEIVER?.trim() || 'appstackacademy@gmail.com';
+    const contactReceivers = contactReceiverRaw
+      .split(',')
+      .map((r) => r.trim())
+      .filter(Boolean);
+    const receiverList = contactReceivers.length > 0 ? contactReceivers : ['appstackacademy@gmail.com'];
 
     if (!smtpUser || !smtpPass) {
       console.error(
@@ -410,7 +495,7 @@ export default async function handler(req, res) {
     const safeSenderName = cleanName.replace(/"/g, '');
     const mailOptions = {
       from: `"AppStack Academy Contact" <${smtpUser}>`,
-      to: contactReceiver,
+      to: receiverList.join(', '),
       replyTo: `"${safeSenderName}" <${cleanEmail}>`,
       subject: `[Contact Form] ${cleanSubject} - AppStack Academy`,
       text: generateNotificationEmailText({
@@ -432,14 +517,34 @@ export default async function handler(req, res) {
       })
     };
 
-    // 11. Send Email Notification via Nodemailer
-    await transporter.sendMail(mailOptions);
-
+    // 11. Send Email Notification to Admissions Team via Nodemailer
+    const adminSendInfo = await transporter.sendMail(mailOptions);
     console.log(
-      `[AppStack Contact API] Successfully forwarded inquiry from ${cleanEmail} (${cleanName}) to ${contactReceiver}.`
+      `[AppStack Contact API] Successfully forwarded inquiry from ${cleanEmail} (${cleanName}) to [${receiverList.join(', ')}]. Message ID: ${adminSendInfo.messageId}`
     );
 
-    // 12. Return Success JSON Response
+    // 12. Send Instant Confirmation Email to the Visitor / Student
+    if (cleanEmail) {
+      try {
+        await transporter.sendMail({
+          from: `"AppStack Academy" <${smtpUser}>`,
+          to: cleanEmail,
+          replyTo: receiverList[0] || smtpUser,
+          subject: `We Have Received Your Enquiry - AppStack Academy`,
+          text: `Hi ${cleanName},\n\nThank you for reaching out to AppStack Academy! We have received your enquiry regarding: ${cleanSubject}.\n\nAn academic advisor will review your message and reach out within 24 hours.\n\nImmediate Contact:\n- Phone: +91 95009 19946\n- WhatsApp: +91 95009 19946\n- Email: appstackacademy@gmail.com\n\nWarm regards,\nAdmissions Team\nAppStack Academy`,
+          html: generateStudentConfirmationHtml({
+            name: cleanName,
+            subject: cleanSubject
+          })
+        });
+        console.log(`[AppStack Contact API] Successfully sent confirmation receipt to student: ${cleanEmail}`);
+      } catch (visitorMailErr) {
+        // Do not fail the whole form if only the visitor receipt has an issue
+        console.warn('[AppStack Contact API] Warning: Failed to send student confirmation receipt:', visitorMailErr.message);
+      }
+    }
+
+    // 13. Return Success JSON Response
     return res.status(200).json({
       success: true,
       message: 'Your message has been sent successfully.'

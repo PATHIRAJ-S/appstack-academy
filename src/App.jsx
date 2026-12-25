@@ -4,7 +4,6 @@ import { EnquiryProvider } from './context/EnquiryContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import EnquireModal from './components/EnquireModal';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -43,13 +42,12 @@ function App() {
               <Route path="/gallery" element={<Gallery />} />
               {/*    <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogDetails />} /> */}
-              <Route path="/feedback" element={<Feedback />} />
+              {/*    <Route path="/feedback" element={<Feedback />} /> */}
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
           <Footer />
-          <EnquireModal />
         </div>
       </Router>
     </EnquiryProvider>

@@ -6,7 +6,17 @@ import CourseCard from '../components/CourseCard';
 import Button from '../components/Button';
 import { courses } from '../data/courses';
 
+const featuredCourseIds = [
+  'full-stack-development',
+  'embedded-systems-firmware',
+  'digital-marketing'
+];
+
 const CoursesPreview = () => {
+  const featuredCourses = featuredCourseIds
+    .map((id) => courses.find((course) => course.id === id))
+    .filter(Boolean);
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,7 +29,7 @@ const CoursesPreview = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
-          {courses.slice(0, 3).map((course) => (
+          {featuredCourses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>

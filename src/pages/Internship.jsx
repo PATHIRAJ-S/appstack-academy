@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Layers, Users, GitBranch, Rocket, Presentation, FileText, CheckCircle2, ArrowRight } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 import { useEnquiry } from '../context/EnquiryContext';
 
@@ -119,6 +120,7 @@ const Internship = () => {
         </div>
       </section>
 
+      <ContactSection />
       <FinalCTA />
     </div>
   );

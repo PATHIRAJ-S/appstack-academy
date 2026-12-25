@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import GallerySection from '../sections/GallerySection';
+import ContactSection from '../sections/ContactSection';
 import FinalCTA from '../sections/FinalCTA';
 
 const Gallery = () => {
@@ -10,6 +11,7 @@ const Gallery = () => {
   return (
     <div className="pt-24">
       <GallerySection />
+      <ContactSection />
       <FinalCTA />
     </div>
   );
